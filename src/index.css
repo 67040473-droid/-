@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Mitr", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Thai", system-ui, sans-serif;
+  --color-paper: #f4f3ee;
+  --color-paper-surface: #fffdf8;
+  --color-paper-grid: #e3dfd3;
+  --color-ink: #182026;
+  --color-ink-muted: #55606b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f4f3ee;
+    color: #182026;
+    font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+}
+
+.font-display {
+  font-family: "Mitr", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ink-stroke-text {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #fffdf8;
+}
+
+.hud-plaque {
+  background-color: rgba(255, 253, 248, 0.99);
+  border: 2px solid #182026;
+  box-shadow: 3px 3px 0px #182026;
+}
+
+.hud-btn {
+  background-color: rgba(255, 253, 248, 0.96);
+  border: 2px solid #182026;
+  box-shadow: 2px 2px 0px #182026;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease;
+}
+
+.hud-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #182026;
+}
+
+.hud-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #182026;
+}
+
+.primary-cta {
+  border: 2.5px solid #182026;
+  box-shadow: 4px 4px 0px #182026;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.primary-cta:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5.5px 5.5px 0px #182026;
+  filter: brightness(1.04);
+}
+
+.primary-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #182026;
+}
+
+.primary-cta:focus-visible,
+.hud-btn:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2463eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-btn,
+  .primary-cta {
+    transition: none;
+  }
+}
